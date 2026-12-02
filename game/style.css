@@ -1,0 +1,49 @@
+/* STARWARDEN page shell: a centred letterboxed stage over a deep-space backdrop. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05060f;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 18% 12%, rgba(64, 32, 140, 0.35), rgba(5, 6, 15, 0) 60%),
+    radial-gradient(1000px 640px at 84% 88%, rgba(8, 80, 120, 0.3), rgba(5, 6, 15, 0) 60%),
+    #05060f;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  display: block;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(125, 249, 255, 0.25),
+    0 0 42px rgba(80, 40, 180, 0.35),
+    0 18px 60px rgba(0, 0, 0, 0.6);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Read aloud by screen readers, never shown. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
