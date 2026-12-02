@@ -145,11 +145,11 @@ export function stageShot(name, world) {
       const { input, edges } = autopilotInput(world.state, 1);
       world.step(STEP, input, edges);
       const boss = world.boss;
-      if (boss && boss.age > 4 && world.state.bullets.length >= 8) break;
+      if (boss && boss.age > 4 && world.state.bullets.length >= 8 && world.state.player.y > 190) break;
       if (world.state.gameOver) break;
     }
     world.state.score = Math.max(world.state.score, 18450);
-    return { screen: SCREEN_PLAY, best: 52000 };
+    return { screen: SCREEN_PLAY, best: 340000 };
   }
   if (name === 'over') {
     playForward(world, 420, 0.22, null);
@@ -162,8 +162,10 @@ export function stageShot(name, world) {
     const { input, edges } = autopilotInput(world.state, 1);
     world.step(STEP, input, edges);
     const enemyBullets = world.state.bullets.filter((b) => !b.friendly).length;
-    if (world.state.wave >= 4 && !isBossWave(world.state.wave) && world.state.waveState === 'fighting' && world.state.enemies.length >= 5 && enemyBullets >= 1) break;
+    const p = world.state.player;
+    const central = p.x > 190 && p.x < FIELD.width - 190 && p.y > 185 && p.y < FIELD.height - 120;
+    if (world.state.wave >= 4 && !isBossWave(world.state.wave) && world.state.waveState === 'fighting' && world.state.enemies.length >= 6 && enemyBullets >= 1 && central) break;
     if (world.state.gameOver) break;
   }
-  return { screen: SCREEN_PLAY, best: 150000 };
+  return { screen: SCREEN_PLAY, best: 175000 };
 }

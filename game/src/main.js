@@ -163,15 +163,21 @@ if (shotName) {
   screen = staged.screen;
   best = Math.max(best, staged.best);
   if (screen === SCREEN_OVER) isNewBest = true;
-  renderer.drawBackground(world.state.time, 0);
-  renderer.drawWorld(world.state, effects, world.state.time);
-  if (screen === SCREEN_PLAY || screen === SCREEN_OVER) {
-    renderer.drawHud(world.state, best);
-    renderer.drawBossBar(world.boss);
+  // Redraw the staged frame on every animation frame so a screenshot taken at any
+  // moment lands on a fully painted canvas.
+  function drawShot() {
+    renderer.drawBackground(world.state.time, 0);
+    renderer.drawWorld(world.state, effects, world.state.time);
+    if (screen === SCREEN_PLAY || screen === SCREEN_OVER) {
+      renderer.drawHud(world.state, best);
+      renderer.drawBossBar(world.boss);
+    }
+    if (screen === SCREEN_TITLE) renderer.drawTitle(1, best);
+    if (screen === SCREEN_OVER) renderer.drawGameOver(world.state, best, isNewBest, 1);
+    document.title = `STARWARDEN shot:${shotName} ready`;
+    requestAnimationFrame(drawShot);
   }
-  if (screen === SCREEN_TITLE) renderer.drawTitle(1, best);
-  if (screen === SCREEN_OVER) renderer.drawGameOver(world.state, best, isNewBest, 1);
-  document.title = `STARWARDEN shot:${shotName} ready`;
+  requestAnimationFrame(drawShot);
 } else {
   let last = performance.now();
   let accumulator = 0;
